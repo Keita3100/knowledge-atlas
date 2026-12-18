@@ -1,0 +1,11 @@
+{
+  "name": "Knowledge Atlas",
+  "short_name": "Knowledge Atlas",
+  "lang": "ja",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#f5f7fa",
+  "theme_color": "#182338",
+  "description": "哲学・数学・論理学・日本法の個人知識データベース",
+  "icons": []
+}

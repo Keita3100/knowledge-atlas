@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#182338"><meta name="description" content="哲学・数学・論理学・法学の個人知識データベース">
+<link rel="manifest" href="manifest.webmanifest"><link rel="stylesheet" href="styles.css">
+<title>Knowledge Atlas</title>
+</head>
+<body>
+<header class="top"><div><div class="eyebrow">PERSONAL KNOWLEDGE SYSTEM</div><h1>Knowledge Atlas</h1></div><button id="installBtn" class="ghost" hidden>ホーム画面に追加</button></header>
+<main>
+<section class="hero"><div><div class="eyebrow">YOUR KNOWLEDGE, CONNECTED</div><h2>知識を、つなげる。</h2><p>哲学・数学・論理学・日本法を横断して整理する、個人用知識データベース。</p></div><div class="stats"><div><strong id="count">0</strong><span>ENTRIES</span></div><div><strong id="domainCount">4</strong><span>DOMAINS</span></div></div></section>
+<nav class="tabs"><button class="tab active" data-tab="library">知識一覧</button><button class="tab" data-tab="categories">分野</button><button class="tab" data-tab="editor">新規登録</button><button class="tab" data-tab="backup">バックアップ</button></nav>
+<section id="library" class="panel active">
+<div class="toolbar"><input id="search" placeholder="タイトル・本文・タグを検索"><select id="domainFilter"><option value="">すべての分野</option><option>哲学</option><option>数学</option><option>論理学</option><option>法学</option></select></div>
+<div id="entryList" class="entry-list"></div><div id="empty" class="empty" hidden>該当する知識がありません。</div>
+</section>
+<section id="categories" class="panel"><div class="section-head"><h2>知識領域</h2><p>各分野の下位領域を整理する。</p></div><div id="categoryGrid" class="category-grid"></div></section>
+<section id="editor" class="panel">
+<div class="section-head"><h2 id="editorHeading">知識を登録</h2><p>一つの知識単位を一つのページとして保存する。</p></div>
+<form id="entryForm">
+<input type="hidden" id="entryId">
+<label>タイトル<input id="title" required maxlength="120" placeholder="例：信義則"></label>
+<div class="two"><label>分野<select id="domain"><option>哲学</option><option>数学</option><option>論理学</option><option>法学</option></select></label><label>種類<select id="kind"></select></label></div>
+<label>下位領域<input id="subdomain" placeholder="例：民法 / 民法総則"></label>
+<label>要約<textarea id="summary" rows="2" placeholder="一覧に表示する短い説明"></textarea></label>
+<label>本文・ノート<textarea id="body" rows="7" placeholder="定義、説明、論証、疑問、自分の考察など"></textarea></label>
+<label>数式・論理式（LaTeX）<textarea id="formula" rows="2" placeholder="例：f:A\\to B"></textarea></label>
+<div class="formula-preview"><span class="eyebrow">数式プレビュー</span><div id="formulaPreview">LaTeXを入力すると、オンライン時にプレビューします。</div></div>
+<label>タグ（カンマ区切り）<input id="tags" placeholder="例：民法, 信義則, 一般条項"></label>
+<label>出典・参考文献<textarea id="source" rows="2" placeholder="書籍、論文、法令、判例の出典など"></textarea></label>
+<div id="lawFields" class="law-fields" hidden>
+<div class="section-head"><h3>日本法の書誌情報</h3><p>法学のレコードで使用する補助項目。</p></div>
+<label>法令名・裁判所など<input id="authority" placeholder="例：民法 / 最高裁判所"></label>
+<label>条文・事件番号<input id="citation" placeholder="例：第1条第2項 / 令和○年（受）第○号"></label>
+<label>裁判年月日・基準日<input id="date" placeholder="例：令和○年○月○日"></label>
+</div>
+<label>関連する知識ページ<select id="related" multiple size="4" aria-label="関連する知識ページ"></select><small>複数選択可。保存後、相互リンクとして表示されます。</small></label>
+<div class="actions"><button class="primary" type="submit">保存する</button><button class="secondary" type="button" id="cancelEdit">クリア</button></div>
+</form>
+</section>
+<section id="backup" class="panel"><div class="section-head"><h2>データ管理</h2><p>データはこの端末のブラウザ内に保存されます。定期的に書き出してください。</p></div><div class="backup-card"><h3>JSONバックアップ</h3><p>全知識ページとリンクをJSON形式で保存・復元します。</p><button id="exportBtn" class="primary">バックアップを書き出す</button><label class="file-label">バックアップを読み込む<input type="file" id="importFile" accept="application/json,.json"></label></div><div class="warning">注意：ブラウザのデータ消去や端末変更で保存内容が失われる場合があります。バックアップを別の場所にも保管してください。</div></section>
+</main>
+<dialog id="detailDialog"><div class="dialog-head"><span class="eyebrow">KNOWLEDGE ENTRY</span><button id="closeDialog" class="ghost">閉じる</button></div><div id="detailContent"></div></dialog>
+<footer>Knowledge Atlas <span>Offline-first · Personal use</span></footer>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js" async></script>
+<script src="app.js"></script>
+</body></html>
