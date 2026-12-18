@@ -10,7 +10,7 @@
 <header class="top"><div><div class="eyebrow">PERSONAL KNOWLEDGE SYSTEM</div><h1>Knowledge Atlas</h1></div><button id="installBtn" class="ghost" hidden>ホーム画面に追加</button></header>
 <main>
 <section class="hero"><div><div class="eyebrow">YOUR KNOWLEDGE, CONNECTED</div><h2>知識を、つなげる。</h2><p>哲学・数学・論理学・日本法を横断して整理する、個人用知識データベース。</p></div><div class="stats"><div><strong id="count">0</strong><span>ENTRIES</span></div><div><strong id="domainCount">4</strong><span>DOMAINS</span></div></div></section>
-<nav class="tabs"><button class="tab active" data-tab="library">知識一覧</button><button class="tab" data-tab="categories">分野</button><button class="tab" data-tab="editor">新規登録</button><button class="tab" data-tab="backup">バックアップ</button></nav>
+<nav class="tabs"><button class="tab active" data-tab="library">知識一覧</button><button class="tab" data-tab="categories">分野</button><button class="tab" data-tab="editor">新規登録</button><button class="tab" data-tab="ingest">資料取り込み</button><button class="tab" data-tab="backup">バックアップ</button></nav>
 <section id="library" class="panel active">
 <div class="toolbar"><input id="search" placeholder="タイトル・本文・タグを検索"><select id="domainFilter"><option value="">すべての分野</option><option>哲学</option><option>数学</option><option>論理学</option><option>法学</option></select></div>
 <div id="entryList" class="entry-list"></div><div id="empty" class="empty" hidden>該当する知識がありません。</div>
@@ -38,6 +38,24 @@
 <label>関連する知識ページ<select id="related" multiple size="4" aria-label="関連する知識ページ"></select><small>複数選択可。保存後、相互リンクとして表示されます。</small></label>
 <div class="actions"><button class="primary" type="submit">保存する</button><button class="secondary" type="button" id="cancelEdit">クリア</button></div>
 </form>
+</section>
+<section id="ingest" class="panel">
+<div class="section-head"><h2>資料から知識を作成</h2><p>資料を読み込み、AIで知識カード候補を作ってから登録します。</p></div>
+<div class="backup-card">
+<h3>1. 資料を読み込む</h3>
+<p>対応形式：テキスト（.txt）、Markdown（.md）、PDF（文字情報が埋め込まれたもの）。スキャン画像だけのPDFはOCRが必要です。</p>
+<label>資料ファイル<input type="file" id="sourceFile" accept=".txt,.md,.pdf,text/plain,text/markdown,application/pdf"></label>
+<label>または文章を直接貼り付け<textarea id="sourceText" rows="8" placeholder="資料の本文を貼り付けてください"></textarea></label>
+<div class="two"><label>対象分野<select id="ingestDomain"><option>哲学</option><option>数学</option><option>論理学</option><option>法学</option></select></label><label>資料名・出典<input id="ingestSource" placeholder="書名、論文名、法令名など"></label></div>
+<div class="actions"><button class="primary" id="makePrompt">2. AI分析用の指示文を作る</button><button class="secondary" id="clearSource">クリア</button></div>
+</div>
+<div class="backup-card" style="margin-top:14px">
+<h3>3. AIの結果を貼り付ける</h3>
+<p>作成した指示文をChatGPTに送信し、返ってきたJSONだけをここに貼り付けてください。AI分析はこのアプリ内ではなくChatGPT側で行います。</p>
+<textarea id="aiResult" rows="8" placeholder='AIが返したJSONを貼り付け'></textarea>
+<div class="actions"><button class="primary" id="previewCandidates">候補を読み込んで確認</button></div>
+</div>
+<div id="candidateArea" hidden class="backup-card" style="margin-top:14px"><h3>4. 登録する知識を選ぶ</h3><p>内容を確認し、必要な候補だけ選択して保存してください。</p><div id="candidateList"></div><div class="actions"><button class="primary" id="saveCandidates">選択した候補を登録</button></div></div>
 </section>
 <section id="backup" class="panel"><div class="section-head"><h2>データ管理</h2><p>データはこの端末のブラウザ内に保存されます。定期的に書き出してください。</p></div><div class="backup-card"><h3>JSONバックアップ</h3><p>全知識ページとリンクをJSON形式で保存・復元します。</p><button id="exportBtn" class="primary">バックアップを書き出す</button><label class="file-label">バックアップを読み込む<input type="file" id="importFile" accept="application/json,.json"></label></div><div class="warning">注意：ブラウザのデータ消去や端末変更で保存内容が失われる場合があります。バックアップを別の場所にも保管してください。</div></section>
 </main>
